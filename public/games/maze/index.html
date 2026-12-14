@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120a3d">
+<title>Pip's Memory Maze</title>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head><body>
+<main id="game">
+  <header class="hud">
+    <div class="topbar">
+      <div class="lvl">
+        <span class="lvl__pip" id="hud-pip" aria-hidden="true"></span>
+        <span class="lvl__t"><b id="lvl-label"></b><small data-i18n="ofSix"></small></span>
+        <span id="phase" class="sr" role="status"></span>
+      </div>
+      <div class="timer" role="timer">
+        <span class="timer__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 9v4.2l2.8 1.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="9.6" y="1.8" width="4.8" height="2.6" rx="1.2" fill="currentColor"/></svg></span>
+        <b id="elapsed" dir="ltr">00:00</b>
+      </div>
+      <div class="topbtns">
+        <button type="button" id="sound" class="ib" aria-pressed="true" data-i18n-attr="aria-label:soundOn;title:sound">
+          <svg class="ic ic--on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.4v13.2l-4.8-4.1H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>
+          <svg class="ic ic--off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.4v13.2l-4.8-4.1H4z"/><path d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" id="pause" class="ib ib--gold" data-i18n-attr="aria-label:pause;title:pause" disabled>
+          <svg class="ic ic--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.8" height="14" rx="1.6"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.6"/></svg>
+          <svg class="ic ic--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8c0 .9 1 1.4 1.7.9l9.6-6.4a1.1 1.1 0 0 0 0-1.8L9.7 4.7C9 4.2 8 4.700 8 5.600Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="scene" role="application" data-i18n-attr="aria-label:title"></div>
+
+  <div id="memo" class="memo" hidden aria-hidden="true"><span data-i18n="memorize"></span><b id="memo-n">5</b></div>
+  <div id="startcue" class="startcue" hidden aria-hidden="true"><span class="startcue__hand"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.500a1.500 1.500 0 0 1 3 0V11m0-1a1.500 1.500 0 0 1 3 0v4.500c0 3.600-2.400 6.500-6 6.500h-.6a5.400 5.400 0 0 1-4.300-2.100L4.500 15a1.500 1.500 0 0 1 2.300-1.900L9 15.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="swipeCue"></span></div>
+
+  <footer class="dock">
+    <p id="message" class="sr" role="status" aria-live="polite"></p>
+    <div class="u1-dock">
+      <div class="tile"><img src="./assets/game-gift.webp" alt="" width="34" height="34"><b dir="ltr"><span id="gifts">0</span><small>/6</small></b><small class="tile__l" data-i18n="gifts"></small></div>
+      <button type="button" id="hint" class="coin" disabled><span class="coin__face"><img src="./assets/game-banner.svg" alt="" width="46" height="46"></span><span class="coin__l" data-i18n="hint"></span><span id="pips" class="pips" aria-hidden="true"></span></button>
+      <div class="tile tile--balloon"><span class="ring" id="ring" style="--p:0"></span><img src="./assets/game-balloon.webp" alt="" width="34" height="34"><b id="balloons">0</b><small class="tile__l" id="boost-l" data-i18n="boost"></small></div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- start / level select -->
+  <div id="start" class="u-menu is-on">
+    <div class="start-card" role="dialog" aria-labelledby="start-title">
+      <div class="start-pip pg-bob" id="start-pip" aria-hidden="true"></div>
+      <h1 id="start-title" data-i18n="title"></h1>
+      <p class="start-intro" data-i18n="intro"></p>
+      <ul class="how">
+        <li><b>1</b><span data-i18n="how1"></span></li>
+        <li><b>2</b><span data-i18n="how2"></span></li>
+        <li><b>3</b><span data-i18n="how3"></span></li>
+      </ul>
+      <div class="lvl-pick" id="lvl-pick" role="group" data-i18n-attr="aria-label:chooseLevel"></div>
+      <button type="button" id="go" class="u-mbtn u-mbtn--gold" disabled data-i18n="start"></button>
+      <p class="start-best" id="start-best"></p>
+    </div>
+  </div>
+
+  <!-- pause menu -->
+  <div id="menu" class="u-menu" hidden>
+    <div class="u-menu__card" role="dialog" data-i18n-attr="aria-label:paused"><h2 data-i18n="paused"></h2>
+      <button type="button" id="menu-resume" class="u-mbtn u-mbtn--gold" data-i18n="resume"></button>
+      <button type="button" id="restart" class="u-mbtn" data-i18n="restart"></button>
+      <button type="button" id="quit" class="u-mbtn u-mbtn--ghost" data-i18n="levels"></button>
+    </div>
+  </div>
+
+  <!-- arrival celebration + result -->
+  <div id="celebrate" class="celebrate" hidden aria-live="polite">
+    <div class="celebrate__rays" aria-hidden="true"></div>
+    <div class="celebrate__confetti" aria-hidden="true"></div>
+    <div class="result">
+      <div class="result__pip" id="result-pip" aria-hidden="true"></div>
+      <h2 class="celebrate__title" id="result-title"></h2>
+      <p class="result__badge" id="result-badge" hidden></p>
+      <dl class="result__stats">
+        <div><dt data-i18n="time"></dt><dd id="r-time" dir="ltr"></dd></div>
+        <div><dt data-i18n="gifts"></dt><dd id="r-gifts" dir="ltr"></dd></div>
+        <div><dt data-i18n="balloons"></dt><dd id="r-balloons"></dd></div>
+        <div><dt data-i18n="hintsUsed"></dt><dd id="r-hints"></dd></div>
+      </dl>
+      <p class="result__score"><span data-i18n="score"></span> <b id="r-score"></b></p>
+      <div class="result__btns">
+        <button type="button" id="r-next" class="u-mbtn u-mbtn--gold" data-i18n="next"></button>
+        <button type="button" id="r-again" class="u-mbtn" data-i18n="again"></button>
+        <button type="button" id="r-levels" class="u-mbtn u-mbtn--ghost" data-i18n="levels"></button>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="../shared/mascot.js"></script>
+<script src="../shared/games.js"></script>
+<script src="./strings.js"></script>
+<script src="./themes.js"></script><script src="./input.js"></script><script src="./sound.js"></script>
+<script src="./architecture.js"></script><script src="./scene.js"></script>
+<script type="module" src="./play.mjs"></script>
+</body></html>

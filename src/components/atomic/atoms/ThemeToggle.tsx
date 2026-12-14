@@ -80,7 +80,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={cycleTheme}
-      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-[var(--foreground-muted)] transition-colors hover:bg-[var(--hover-bg)] hover:text-[var(--foreground)]"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-(--foreground-muted) transition-colors hover:bg-(--hover-bg) hover:text-(--foreground)"
       aria-label={`Switch to ${
         theme === "light" ? "dark" : theme === "dark" ? "system" : "light"
       } theme`}

@@ -5,23 +5,22 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "md" | "sm";
 
 const variantClasses: Record<Variant, string> = {
-  primary:
-    "bg-[var(--accent-primary)] text-[var(--accent-primary-foreground)] hover:bg-[var(--accent-primary-hover)] border border-transparent",
+  primary: "btn-gradient border border-transparent",
   secondary:
-    "bg-transparent text-[var(--foreground)] border-2 border-[var(--border-hover)] hover:bg-[var(--hover-bg)]",
+    "glass text-(--foreground) hover:border-(--border-hover) hover:bg-(--hover-bg)",
   ghost:
-    "bg-transparent text-[var(--foreground)] border border-transparent hover:bg-[var(--hover-bg)]",
+    "bg-transparent text-(--foreground-muted) border border-transparent hover:text-(--foreground) hover:bg-(--hover-bg)",
 };
 
 const sizeClasses: Record<Size, string> = {
-  md: "px-6 py-3 text-base",
-  sm: "px-3 py-2 text-sm",
+  md: "px-6 py-3 text-[15px]",
+  sm: "px-3.5 py-2 text-sm",
 };
 
 function baseClass(variant: Variant, size: Size, className: string) {
   return [
-    "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors duration-150",
-    "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]",
+    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200",
+    "focus:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring) focus-visible:ring-offset-2 focus-visible:ring-offset-(--background)",
     "disabled:pointer-events-none disabled:opacity-50",
     variantClasses[variant],
     sizeClasses[size],

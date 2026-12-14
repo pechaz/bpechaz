@@ -1,0 +1,31 @@
+---
+description: Backend, database, auth and secrets conventions (Neon, Drizzle, admin panel, booking)
+globs: src/db/**,src/actions/**,src/lib/**,src/proxy.ts,src/app/api/**,src/app/(admin)/**,scripts/**,drizzle/**,drizzle.config.ts
+alwaysApply: false
+---
+
+# Backend conventions
+
+## Secrets (hard rules)
+- Never write secret values (`AUTH_SECRET`, DB passwords, Google client secret) into rules, docs, code, commits or chat summaries.
+- Real values live only in gitignored `.env*` files and in Vercel env vars. `.env.example` holds names and placeholders only.
+- `AUTH_SECRET` (>= 32 chars) signs sessions and encrypts the stored Google refresh token. Rotating it logs everyone out and requires reconnecting Google.
+
+## Database
+- Neon Postgres via Drizzle. Schema: `src/db/schema.ts`. Change it, then `yarn db:generate`, commit the SQL in `drizzle/`, never edit applied migrations.
+- Env names: plain (`DATABASE_URL`) or the Vercel integration's prefixed form (`BP_PORTFOLIO_DB_DATABASE_URL`). Plain wins. Migrations use the unpooled URL.
+- Local dev uses Docker Postgres from `.env.local`. Production commands use `.env.neon.local`: `yarn db:migrate:prod`, `yarn admin:create:prod`.
+- Double-booking is prevented by the `meetings_no_overlap` exclusion constraint. Treat error codes 23P01/40P01/40001 as "slot taken" (`isOverlapError`).
+- Only production deploys migrate (`scripts/vercel-build.mjs`); previews never change the schema.
+
+## Auth and authorization
+- Every admin Server Action goes through `guarded(permission, fn)` (`src/actions/guard.ts`). Every admin page/query checks via the DAL (`src/lib/auth/dal.ts`). `src/proxy.ts` is only an optimistic cookie check, never the real gate.
+- Permissions come from the role matrix in `src/lib/auth/permissions.ts` (owner/admin/viewer). Add a permission there before using it.
+- Public endpoints (contact, booking, login) must keep rate limiting and the honeypot.
+
+## Next.js
+- This Next.js version differs from older ones: read `node_modules/next/dist/docs/` before using framework APIs (see AGENTS.md).
+- Admin lives in the `(admin)` route group with its own root layout and must stay `noindex`.
+
+## Verify before finishing
+`yarn test && npx tsc --noEmit && npx eslint src scripts && yarn build`

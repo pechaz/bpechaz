@@ -94,6 +94,9 @@ export const profile: Profile = {
       'Node.js',
       'NestJS',
       'Go',
+      'FastAPI',
+      'Celery',
+      'Playwright',
       'Laravel',
       'Keycloak / OAuth',
       'Event-driven workers',
@@ -109,6 +112,7 @@ export const profile: Profile = {
     infra: [
       'Docker',
       'Kubernetes',
+      'Docker Swarm',
       'Traefik',
       'GitLab CI/CD',
       'GitHub Actions',
@@ -136,6 +140,9 @@ export const profile: Profile = {
         'Built the operator-facing health and superadmin surfaces in React so ingest gaps and content-kind problems are visible before a customer reports them.',
         'Led the response to a priority-1 outage where self-hosted Git returned 404 on every route after a host Docker upgrade broke the reverse-proxy provider: restored routing with a file-based configuration, brought CI runners back online, and wrote the incident report.',
         'Automated SeePlayShow delivery with GitHub Actions: Django releases to AWS Elastic Beanstalk and Node WebSocket releases to EC2 over rsync and PM2 behind a shared load balancer.',
+        'Built campaign products on a Laravel API gateway with queued jobs, OTP registration, referrals and vouchers: the Taline anniversary game (static site plus a Node API that validates scores on the server), the Tag game, and a Persil referee portal, plus the MIWAZI companion web game on Next.js and React 19 and a Digikala product tracker in React and Hono.',
+        'Built the operations layer behind those campaigns: a React and Vite control panel with staff roles, per-campaign player, SMS and GA4 analytics reports with Shamsi dates, and Excel exports queued onto Redis workers so reports of about 60,000 rows finish without blocking the browser, served by a Laravel gateway on Docker Swarm behind Traefik with Reverb WebSockets.',
+        'Shipped SeePlayShow releases 2.1.18 through 2.1.27: live and staged apply mode, a fix for the TouchDesigner client sticking on Registering, invisible reCAPTCHA and double-submit guards on the website forms, feedback forms that file Jira issues through its REST API, and Telegram alerts for new inquiries.',
       ],
       technologies: [
         'React',
@@ -160,10 +167,11 @@ export const profile: Profile = {
       location: 'Remote',
       featured: true,
       description: [
-        'Shipped the FaraDars learning app through release 2.1.20 on React Native 0.86 and React 19 with TypeScript: course discovery and search, video lessons, downloads and progress tracking.',
+        'Shipped the FaraDars learning app through version 2.2.20 on React Native 0.86 and React 19 with TypeScript: course discovery and search, video lessons, downloads and progress tracking.',
         'Worked against a shared design system delivered as a versioned private npm package, keeping every screen on one component, theming and typography contract.',
         'Built the offline and caching layer with SWR and MMKV so catalogue data and lesson progress survive dropped connections, backgrounding and app restarts.',
         'Integrated video playback with progress analytics, in-app purchases, push messaging and Google Sign-In, and tuned list virtualisation for long study sessions.',
+        'Built the first-run onboarding flow and animated splash screen, and handled store-specific behaviour for the Cafebazaar and Myket builds.',
         'Delivered urgent fixes without waiting for store review using CodePush over-the-air updates, with Sentry for crash and regression monitoring.',
       ],
       technologies: [
@@ -203,7 +211,7 @@ export const profile: Profile = {
       description: [
         'Build and maintain the CIP / UniVoIP telecom operator portal, now at release v5.53: React with Material UI and MUI X Premium data grids, Keycloak single sign-on, embedded Cube.js and Superset analytics, live updates over STOMP, and Sentry release tracking.',
         'Deliver the subscription side of the same platform as event-driven Kafka workflows: phone-number provisioning and porting, Microsoft Teams onboarding, billing reconciliation and fax services.',
-        'Delivered a portfolio of Next.js and React products: sinansoft.com, the SJI catalogue and admin console, LoanThem loan-management PWA, Centralive admin, and AIOP site and admin on Next.js with Tailwind CSS 4, Material UI and React Query.',
+        'Delivered a portfolio of Next.js and React products: sinansoft.com (animated service pages, client case studies and an interactive quiz), Risebridge Partners, the SJI catalogue and admin console, LoanThem loan-management PWA, Centralive admin, and AIOP site and admin on Next.js with Tailwind CSS 4, Material UI and React Query.',
         'Built Know Yourself as a Django backend with a React Native client, owning both sides of the API contract.',
       ],
       technologies: [
@@ -282,7 +290,7 @@ export const profile: Profile = {
       id: 'faradars',
       name: 'FaraDars',
       description:
-        'React Native learning app (release 2.1.20): catalogue, video lessons, offline progress, IAP and OTA updates.',
+        'React Native learning app (version 2.2.20): catalogue, video lessons, offline progress, IAP and OTA updates.',
       company: 'FaraDars',
       period: '2024 – 2026',
       technologies: [
@@ -293,6 +301,54 @@ export const profile: Profile = {
         'Firebase',
       ],
       featured: true,
+    },
+    {
+      id: 'applytracker',
+      name: 'ApplyTracker',
+      description:
+        'Multi-tenant job-application product I built and run: FastAPI and Celery workers driving Playwright, a Next.js 16 user panel, a React Super Admin console, and Docker Swarm delivery behind Traefik.',
+      period: '2026',
+      technologies: [
+        'Python',
+        'FastAPI',
+        'Playwright',
+        'Celery',
+        'PostgreSQL',
+        'Next.js',
+        'Docker Swarm',
+      ],
+      url: 'https://applytracker.ir',
+      featured: false,
+    },
+    {
+      id: 'herdi',
+      name: 'Herdi',
+      description:
+        'Multi-tenant herd management: Django REST and WebSockets, a React company PWA, a Next.js catalog and a platform admin.',
+      period: '2026',
+      technologies: ['Django', 'PostgreSQL', 'Redis', 'React', 'Next.js'],
+      url: 'https://herdi.ir',
+      featured: false,
+    },
+    {
+      id: 'campaigns',
+      name: 'Brand campaigns',
+      description:
+        'Netbina campaign work on one Laravel gateway and a React control panel: Taline anniversary game, Tag game, Persil referee portal, MIWAZI companion game with diamond-group reporting, and a Digikala product tracker, plus earlier Pril, Dustin and Fanta sites.',
+      company: 'Netbina',
+      period: '2026',
+      technologies: ['Laravel', 'React', 'Next.js', 'Node.js', 'Redis', 'Docker Swarm'],
+      featured: false,
+    },
+    {
+      id: 'risebridge',
+      name: 'Risebridge Partners',
+      description: 'Next.js 16 marketing site for a multifamily real-estate firm.',
+      company: 'SinanSoft',
+      period: '2026',
+      technologies: ['Next.js', 'TypeScript'],
+      url: 'https://risebridgepartners.com',
+      featured: false,
     },
     {
       id: 'cip-univoip',

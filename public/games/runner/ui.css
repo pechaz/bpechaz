@@ -1,0 +1,91 @@
+/* Crystal Run UI. Palette and type come from ../shared/base.css. */
+body{overflow:hidden;background:#1d1466}
+#game-root{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;user-select:none;-webkit-user-select:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+
+/* ---------- HUD ---------- */
+.hud{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));z-index:5;pointer-events:none;direction:ltr}
+.brand{display:flex;align-items:center;gap:7px;font-weight:900;font-size:17px;color:#fff;text-shadow:0 2px 0 rgba(29,20,102,.7);white-space:nowrap}
+.brand img{height:32px;width:auto;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.hud-mid{margin-inline:auto;display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;min-width:0;flex:1;max-width:280px;padding:10px 13px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(29,20,102,.88),rgba(52,32,150,.86));border:1px solid rgba(143,156,255,.55);box-shadow:0 8px 22px rgba(29,20,102,.45),inset 0 1px rgba(255,255,255,.18);
+  opacity:0;transform:translateY(-8px);transition:opacity .45s,transform .45s}
+#game-root.playing .hud-mid{opacity:1;transform:none}
+html[dir=rtl] .hud-mid{direction:rtl}
+#lives{grid-column:1;grid-row:1;display:flex;align-items:center;gap:4px;direction:ltr}
+.life-icon{display:inline-block;color:#fb7185;font-size:20px;line-height:1.1;text-shadow:0 2px #9f1239;transition:color .35s,opacity .35s}
+.life-icon.lost{color:#8d94c4;text-shadow:none;opacity:.4}
+#life-count{font-size:12px;color:#c9ceff;margin-inline-start:4px}
+.life-intro .life-icon{animation:heart-notice .7s both}
+.life-intro .life-icon:nth-child(2){animation-delay:.13s}
+.life-intro .life-icon:nth-child(3){animation-delay:.26s}
+.life-icon.life-losing{animation:heart-lost .6s both}
+.score-pill{grid-column:2;grid-row:1;justify-self:end;display:flex;flex-direction:row-reverse;align-items:center;gap:7px;font-weight:900;font-size:26px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.score-bottle{width:22px;height:26px;flex:none}
+.level-wrap{grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:8px}
+.level-tag{font-size:11px;font-weight:700;color:#c9ceff;white-space:nowrap}
+.level-bar{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.level-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#22d3ee,#8f9cff,#f472b6);border-radius:99px;transition:width .3s}
+.hud-btns{display:flex;gap:8px;pointer-events:none}
+.icon-btn{pointer-events:auto;flex:none;width:40px;height:40px;border-radius:13px;background:rgba(29,20,102,.86);border:1px solid rgba(143,156,255,.55);color:#e0e4ff;display:grid;place-items:center;box-shadow:0 4px 0 rgba(10,8,50,.45);transition:transform .12s}
+.icon-btn:active{transform:translateY(3px)}
+.icon-btn .off{display:none}
+.icon-btn.muted .on{display:none}
+.icon-btn.muted .off{display:block}
+#game-root:not(.playing) #pauseBtn{display:none}
+
+/* ---------- toast ---------- */
+.toast{position:absolute;top:calc(104px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-10px);background:rgba(29,20,102,.94);border:1px solid rgba(143,156,255,.6);border-radius:999px;padding:8px 20px;font-weight:700;font-size:14px;color:#fff;
+  box-shadow:0 8px 22px rgba(0,0,0,.4);opacity:0;transition:opacity .3s,transform .3s;z-index:6;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- overlays ---------- */
+.overlay{position:absolute;inset:0;z-index:10;display:grid;place-items:center;padding:20px;background:rgba(12,8,50,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s}
+.overlay.show{opacity:1;pointer-events:auto}
+.card{width:min(410px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px 22px 20px;text-align:center;
+  box-shadow:0 30px 70px -20px rgba(0,0,0,.7),inset 0 1px rgba(255,255,255,.1);transform:translateY(14px) scale(.97);transition:transform .35s;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.overlay.show .card{transform:none}
+.start-logo{display:flex;justify-content:center;margin-bottom:2px}
+.start-logo img{display:block;width:auto;height:104px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.card h1{margin:4px 0 8px;font-size:28px;font-weight:900;background:linear-gradient(100deg,#67e8f9,#a5b4ff 40%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card h2{margin:0 0 14px;font-size:22px;font-weight:900}
+.card .sub{margin:0 0 16px;font-size:14px;line-height:1.85;color:var(--fg2)}
+.card .sub b{color:#5eead4}
+.ctrl-row{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.ctrl{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.06);border:1px dashed rgba(143,156,255,.45);border-radius:14px;padding:9px 13px;text-align:start}
+.ctrl svg{flex:none;color:#a5b4ff}
+.ctrl b{display:block;font-size:13px}
+.ctrl span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.best{margin:14px 0 0;font-size:12.5px;color:var(--muted);font-weight:600}
+#asset-progress{margin:14px 0 0;color:var(--muted);font-size:12px;line-height:1.8}
+#asset-progress[hidden]{display:none}
+#asset-progress progress{width:100%;height:8px;accent-color:#8f9cff;display:block;margin-bottom:6px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;font-family:inherit;font-weight:800;font-size:16px;padding:14px 20px;border-radius:16px;border:1px solid transparent;cursor:pointer;transition:transform .15s,filter .15s}
+.btn-primary{color:#fff;background:var(--grad);box-shadow:0 10px 28px -10px rgba(124,79,240,.9),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn:active{transform:translateY(2px) scale(.98)}
+.btn:disabled{opacity:.6;cursor:default}
+
+/* ---------- outro + result ---------- */
+.ending #cv{filter:brightness(.7);transition:filter .8s}
+.endless-outro{position:absolute;inset:0;z-index:8;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:outro-appear .35s both}
+.endless-outro img{width:125px;height:auto;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5));animation:outro-pet 1.2s both}
+.endless-outro p{color:#fff;font-size:24px;font-weight:900;text-shadow:0 2px 0 #1d1466,0 6px 20px rgba(0,0,0,.5)}
+.endless-result-pet{width:auto;height:96px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.endless-result small{display:block;color:var(--muted);margin-top:4px}
+.endless-result h2{font-size:24px;margin:6px 0 10px}
+.endless-medal{position:relative;width:140px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:14px auto 18px;border-radius:50%;
+  background:radial-gradient(circle at 30% 20%,#a5b4ff,#7c5cff 60%,#4328c4);border:4px solid #c9ceff;box-shadow:0 0 0 4px rgba(143,156,255,.3),0 14px 34px -8px rgba(124,92,255,.8)}
+.endless-score-emblem{display:block;font-style:normal;color:#fde68a;font-size:24px;line-height:1;margin-bottom:2px}
+.endless-medal strong{font-size:38px;line-height:1.15}
+.endless-medal span{font-size:12px;color:#e0e4ff}
+.endless-best{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.06);margin:0 0 16px;font-size:13px}
+.endless-best b{font-size:21px}
+.endless-result.new-best .endless-medal{animation:medal-pop .8s .2s both}
+@keyframes heart-notice{0%,100%{transform:scale(1)}40%{transform:scale(1.25)}70%{transform:scale(.95)}}
+@keyframes heart-lost{0%{transform:scale(1);color:#fb7185;opacity:1}35%{transform:scale(1.3);opacity:1}100%{transform:scale(.85);color:#8d94c4;opacity:.4}}
+@keyframes outro-appear{from{opacity:0}to{opacity:1}}
+@keyframes outro-pet{0%{opacity:0;transform:translateY(-16px) rotate(-5deg)}40%{opacity:1;transform:translateY(8px) rotate(4deg)}100%{opacity:1;transform:none}}
+@keyframes medal-pop{0%{transform:scale(.8)}50%{transform:scale(1.09)}100%{transform:scale(1)}}
+@media(max-width:380px){.brand span{display:none}.hud{gap:6px}.hud-mid{padding:8px 10px}.score-pill{font-size:22px}}

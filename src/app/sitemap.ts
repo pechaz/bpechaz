@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 
 import { SITE_URL } from "@/config/constants";
+import { GAME_SLUGS } from "@/config/games";
 import { locales } from "@/i18n/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,14 +11,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/experience",
     "/projects",
+    "/games",
     "/contact",
+    "/book",
     "/resume",
   ];
 
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
   locales.forEach((locale) => {
-    routes.forEach((route) => {
+    [...routes, ...GAME_SLUGS.map((slug) => `/games/${slug}`)].forEach((route) => {
       sitemapEntries.push({
         url: `${baseUrl}/${locale}${route}`,
         lastModified: new Date(),

@@ -19,6 +19,8 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 const STORAGE_KEY = "theme";
+/** First-time visitors get the dark, high-contrast presentation. */
+const DEFAULT_THEME: Theme = "dark";
 
 function isTheme(value: string | null): value is Theme {
   return value === "light" || value === "dark" || value === "system";
@@ -50,13 +52,13 @@ function subscribeThemePreference(onStoreChange: () => void) {
 }
 
 function getThemePreference(): Theme {
-  if (typeof window === "undefined") return "system";
+  if (typeof window === "undefined") return DEFAULT_THEME;
   const stored = localStorage.getItem(STORAGE_KEY);
-  return isTheme(stored) ? stored : "system";
+  return isTheme(stored) ? stored : DEFAULT_THEME;
 }
 
 function getServerThemePreference(): Theme {
-  return "system";
+  return DEFAULT_THEME;
 }
 
 function applyResolvedTheme(resolved: ResolvedTheme) {
@@ -74,7 +76,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const systemTheme = useSyncExternalStore(
     subscribeSystem,
     getSystemTheme,
-    () => "light" as const
+    () => "dark" as const
   );
 
   const resolvedTheme: ResolvedTheme =
