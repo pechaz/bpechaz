@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "levels": [
+    {
+      "day": 1,
+      "levelUrl": "/levels/day-1.json",
+      "themeId": "day-1",
+      "cameraProfileId": "day-1",
+      "levelRevision": "full-container-candidate-v2"
+    },
+    {
+      "day": 2,
+      "levelUrl": "/levels/day-2.json",
+      "themeId": "day-2",
+      "cameraProfileId": "day-2",
+      "levelRevision": "full-container-candidate-v2"
+    },
+    {
+      "day": 3,
+      "levelUrl": "/levels/day-3.json",
+      "themeId": "day-3",
+      "cameraProfileId": "day-3",
+      "levelRevision": "full-container-candidate-v2"
+    },
+    {
+      "day": 4,
+      "levelUrl": "/levels/day-4.json",
+      "themeId": "day-4",
+      "cameraProfileId": "day-4",
+      "levelRevision": "full-container-candidate-v2"
+    },
+    {
+      "day": 5,
+      "levelUrl": "/levels/day-5.json",
+      "themeId": "day-5",
+      "cameraProfileId": "day-5",
+      "levelRevision": "full-container-candidate-v2"
+    },
+    {
+      "day": 6,
+      "levelUrl": "/levels/day-6.json",
+      "themeId": "day-6",
+      "cameraProfileId": "day-6",
+      "levelRevision": "map-a-v4"
+    }
+  ]
+}

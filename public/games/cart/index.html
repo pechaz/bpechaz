@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a2e">
+<title>Pip's Market Dash</title>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="./style.css">
+</head><body>
+<main id="phone" class="phone">
+  <!-- start screen -->
+  <section class="screen start" id="start-screen" aria-labelledby="start-title">
+    <div class="start-card">
+      <div class="start-pip pg-bob" id="start-pip" aria-hidden="true"></div>
+      <h1 id="start-title" data-i18n="title"></h1>
+      <p class="start-intro" data-i18n="intro"></p>
+      <ul class="how">
+        <li><b>1</b><span data-i18n="how1"></span></li>
+        <li><b>2</b><span data-i18n="how2"></span></li>
+        <li><b>3</b><span data-i18n="how3"></span></li>
+      </ul>
+      <div class="load" id="load"><div class="load__bar"><i id="load-fill"></i></div><span id="load-label" data-i18n="loading"></span></div>
+      <button type="button" id="play" class="primary" disabled data-i18n="play"></button>
+      <p class="start-best" id="start-best"></p>
+    </div>
+  </section>
+
+  <!-- game screen -->
+  <section class="screen game" id="game-screen" hidden aria-label="Market">
+    <header class="game-header">
+      <div class="gh-title"><span class="gh-pip" id="hud-pip" aria-hidden="true"></span><strong data-i18n="title"></strong></div>
+      <button id="sound" class="icon-button" type="button" aria-pressed="true">
+        <svg class="ic ic--on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.4v13.2l-4.8-4.1H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>
+        <svg class="ic ic--off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.4v13.2l-4.8-4.1H4z" fill="currentColor"/><path d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>
+      </button>
+      <button id="pause" class="icon-button gold" type="button" disabled>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="5" width="3.800" height="14" rx="1.600" fill="currentColor"/><rect x="13.700" y="5" width="3.800" height="14" rx="1.600" fill="currentColor"/></svg>
+      </button>
+    </header>
+    <section class="hud" aria-label="Status">
+      <div class="credit-block"><span><span data-i18n="credit"></span> <b id="credit">100</b></span><div class="meter"><i id="credit-fill"></i></div></div>
+      <div class="hud-cell"><span data-i18n="score"></span> <strong id="score">0</strong></div>
+      <div class="hud-cell coin-counter"><span class="coin-dot" aria-hidden="true"></span><b id="coin-count">0</b></div>
+    </section>
+    <div class="board-wrap" id="board-wrap">
+      <canvas id="board" width="1080" height="1500" aria-label="Supermarket"></canvas>
+      <span id="difficulty" class="difficulty"></span>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div class="overlay" id="overlay" hidden></div>
+    </div>
+    <section class="basket-dock">
+      <div class="basket-heading"><span id="target-label" data-i18n="next"></span><strong id="next-name"></strong><span id="progress-label"></span></div>
+      <div id="mobile-basket" class="mobile-basket"></div>
+      <div class="dock-footer"><span data-i18n="steer"></span><span><span data-i18n="best"></span>: <b id="best">—</b></span></div>
+    </section>
+    <div id="pickup-layer" class="pickup-layer" hidden><div class="pickup-shade"></div><div class="pickup-halo"></div><canvas id="pickup-product"></canvas><div class="pickup-copy"><strong id="pickup-name"></strong></div></div>
+  </section>
+
+  <!-- result -->
+  <section class="screen result" id="result-screen" hidden aria-live="polite">
+    <div class="result-card">
+      <div class="result-pip" id="result-pip" aria-hidden="true"></div>
+      <h2 id="result-title"></h2>
+      <p class="result-support" id="result-support"></p>
+      <p class="result-badge" id="result-badge" hidden data-i18n="newBest"></p>
+      <div class="score-hero"><span data-i18n="resultScore"></span><strong id="result-score">0</strong></div>
+      <article class="receipt" id="receipt" aria-label="Receipt"></article>
+      <button type="button" id="again" class="primary" data-i18n="playAgain"></button>
+    </div>
+  </section>
+</main>
+<script src="../shared/mascot.js"></script>
+<script src="../shared/games.js"></script>
+<script src="./strings.js"></script>
+<script type="module" src="./app.js"></script>
+</body></html>

@@ -1,4 +1,4 @@
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 
 // Inter font for English/Latin text
@@ -7,6 +7,20 @@ export const inter = Inter({
   variable: "--font-inter",
   display: "swap",
   preload: true,
+});
+
+// Display face for headings and numerals (Latin only)
+export const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space",
+  display: "swap",
+});
+
+// Monospace accents (labels, periods, code-ish details)
+export const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
 });
 
 // IRANSansX font for Persian/Farsi text

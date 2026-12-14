@@ -10,15 +10,15 @@ export function Tag({
   variant = "default",
 }: TagProps) {
   const baseStyles =
-    "inline-flex items-center rounded-md px-2.5 py-0.5 text-sm font-medium";
+    "inline-flex items-center rounded-full border px-3 py-1 text-[13px] font-medium leading-5 transition-colors";
 
   const variants = {
     default:
-      "bg-[var(--tag-default-bg)] text-[var(--tag-default-text)]",
+      "border-(--border) bg-(--tag-default-bg) text-(--tag-default-text) hover:border-(--border-hover)",
     primary:
-      "bg-[var(--tag-primary-bg)] text-[var(--tag-primary-text)]",
+      "border-[color-mix(in_srgb,var(--accent-primary)_28%,transparent)] bg-(--tag-primary-bg) text-(--tag-primary-text) hover:border-(--accent-primary)",
     secondary:
-      "bg-[var(--tag-secondary-bg)] text-[var(--tag-secondary-text)]",
+      "border-[color-mix(in_srgb,var(--accent-secondary)_28%,transparent)] bg-(--tag-secondary-bg) text-(--tag-secondary-text) hover:border-(--accent-secondary)",
   };
 
   return (

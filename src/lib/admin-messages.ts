@@ -1,0 +1,40 @@
+/** Human-readable text for action result codes (admin panel is English-only). */
+const TEXT: Record<string, string> = {
+  done: "Done",
+  saved: "Changes saved",
+  added: "Added",
+  created: "User created",
+  password_reset: "Password reset. The user must choose a new one at next sign-in",
+  password_changed: "Password updated. Other devices were signed out",
+  confirmed: "Meeting confirmed (no calendar event was created)",
+  confirmed_synced: "Meeting confirmed. Google Meet invite sent to the guest",
+  synced: "Calendar event synced",
+  unauthenticated: "Your session expired. Please sign in again",
+  forbidden: "Your role does not allow this action",
+  invalid: "Some of the submitted values are invalid",
+  invalid_state: "That action is no longer possible for this item",
+  invalid_range: "The end must be after the start",
+  overlap: "Time ranges on the same day must not overlap",
+  slot_unavailable: "That time slot is no longer free",
+  not_connected: "Google Calendar is not connected (Settings → Integrations)",
+  sync_failed: "Google Calendar sync failed. See the error on the meeting",
+  not_found: "Item not found",
+  server_error: "Something went wrong. Please try again",
+  rate_limited: "Too many attempts. Please wait a few minutes",
+  email_taken: "A user with that email already exists",
+  email_invalid: "Enter a valid email address",
+  name_required: "Name is required",
+  cannot_modify_self: "You cannot change your own account here",
+  last_owner: "At least one active owner must remain",
+  password_short: "Password must be at least 10 characters",
+  password_long: "Password is too long",
+  password_weak: "Password must contain letters and numbers",
+  password_same: "The new password must differ from the current one",
+  wrong_password: "Current password is incorrect",
+  invalid_credentials: "Incorrect email or password",
+  default_duration: "The default duration must be one of the selected durations",
+};
+
+export function messageFor(code: string): string {
+  return TEXT[code] ?? code;
+}

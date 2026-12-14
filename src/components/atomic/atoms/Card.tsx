@@ -6,12 +6,12 @@ interface CardProps {
 
 export function Card({ children, className = "", hover = false }: CardProps) {
   const hoverStyles = hover
-    ? "transition-all duration-200 hover:shadow-[var(--shadow-md)] hover:-translate-y-0.5 hover:border-[var(--border-hover)]"
+    ? "transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-(--border-hover) hover:shadow-(--shadow-md)"
     : "";
 
   return (
     <div
-      className={`rounded-xl border border-[var(--border)] bg-[var(--card-background)] p-6 shadow-[var(--shadow-sm)] ${hoverStyles} ${className}`}
+      className={`spot glass rounded-2xl p-6 shadow-(--shadow-sm) ${hoverStyles} ${className}`}
     >
       {children}
     </div>

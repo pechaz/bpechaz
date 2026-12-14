@@ -32,7 +32,7 @@ export function LanguageSwitcher() {
   return (
     <button
       onClick={() => switchLocale(nextLocale)}
-      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-2 text-[var(--foreground-muted)] transition-colors hover:bg-[var(--hover-bg)] hover:text-[var(--foreground)]"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-2 text-(--foreground-muted) transition-colors hover:bg-(--hover-bg) hover:text-(--foreground)"
       aria-label={`Switch to ${localeNames[nextLocale]} language`}
       type="button"
       title={`Switch to ${localeNames[nextLocale]}`}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#1d1466"/>
+<meta name="robots" content="noindex"/>
+<title>Crystal Run</title>
+<link rel="stylesheet" href="../shared/base.css"/>
+<link rel="stylesheet" href="ui.css"/>
+</head>
+<body>
+<div id="game-root">
+<canvas id="cv" aria-hidden="true"></canvas>
+
+<header class="hud">
+  <div class="brand" id="brandBox"><img id="brandPip" alt="" width="30" height="32"/><span data-i18n="title">Crystal Run</span></div>
+  <div class="hud-mid">
+    <div id="lives" role="status"><span class="life-icon">♥</span><span class="life-icon">♥</span><span class="life-icon">♥</span><b id="life-count">3</b></div>
+    <div class="score-pill">
+      <svg class="score-bottle" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1 20 8v8l-8 11L4 16V8z" fill="#5eead4" stroke="#1d1466" stroke-width="2" stroke-linejoin="round"/><path d="M12 1 20 8l-8 3L4 8z" fill="#fff" fill-opacity=".6"/></svg>
+      <span id="scoreVal">0</span>
+    </div>
+    <div class="level-wrap">
+      <span class="level-tag" id="levelTag">Level 1</span>
+      <div class="level-bar"><i id="levelFill"></i></div>
+    </div>
+  </div>
+  <div class="hud-btns">
+    <button class="icon-btn" id="pauseBtn" data-i18n-attr="aria-label:pause" aria-label="Pause">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.6"/><rect x="14" y="5" width="4" height="14" rx="1.6"/></svg>
+    </button>
+    <button class="icon-btn" id="soundBtn" data-i18n-attr="aria-label:sound" aria-label="Sound">
+      <svg class="on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.8a9 9 0 0 1 0 12.4"/></svg>
+      <svg class="off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="overlay" id="pauseOverlay">
+  <div class="card">
+    <h2 data-i18n="paused">Paused</h2>
+    <button class="btn btn-primary" id="resumeBtn" data-i18n="resume">Resume</button>
+  </div>
+</div>
+
+<div class="overlay show" id="startOverlay">
+  <div class="card">
+    <div class="start-logo"><img id="startPip" class="pg-bob" alt="" width="104" height="110"/></div>
+    <h1 data-i18n="title">Crystal Run</h1>
+    <p class="sub" id="intro"></p>
+    <div class="ctrl-row">
+      <div class="ctrl">
+        <svg width="44" height="20" viewBox="0 0 44 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5l-6 5 6 5"/><path d="M31 5l6 5-6 5"/><path d="M15 10h14"/></svg>
+        <div><b data-i18n="ctrlMoveTitle">Move</b><span data-i18n="ctrlMoveText"></span></div>
+      </div>
+      <div class="ctrl">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V5"/><path d="M5 9l5-5 5 5"/></svg>
+        <div><b data-i18n="ctrlJumpTitle">Jump</b><span data-i18n="ctrlJumpText"></span></div>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="startBtn" disabled>…</button>
+    <div id="asset-progress" role="status"><progress max="100" value="0"></progress><span></span></div>
+    <p class="best" id="bestLine"></p>
+  </div>
+</div>
+</div>
+
+<script src="../shared/mascot.js"></script>
+<script src="../shared/games.js"></script>
+<script src="strings.js"></script>
+<script>
+(function(){
+  var G=PipGameRuntime;
+  G.apply();
+  document.getElementById('intro').innerHTML=G.t('intro');
+  var pip=function(o,h){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(PipMascot.svg(o,h));};
+  document.getElementById('startPip').src=pip({view:'front',pose:'cheer'},220);
+  document.getElementById('brandPip').src=pip({view:'front',pose:'idle'},64);
+})();
+</script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -5,7 +5,9 @@
     "experience": "Experience",
     "projects": "Projects",
     "contact": "Contact",
-    "resume": "Resume"
+    "resume": "Resume",
+    "book": "Book a call",
+    "games": "Games"
   },
   "home": {
     "title": "Senior Full-Stack Engineer",
@@ -25,7 +27,23 @@
     "viewSite": "Visit site",
     "letsWorkTogether": "Let's Work Together",
     "letsWorkTogetherSubtitle": "Open to senior full-stack, platform, and SRE-leaning roles with remote teams.",
-    "getInTouch": "Get In Touch"
+    "getInTouch": "Get In Touch",
+    "eyebrowExpertise": "Expertise",
+    "eyebrowWork": "Selected work",
+    "eyebrowCareer": "Career",
+    "eyebrowStack": "Stack",
+    "currentlyAt": "Currently at",
+    "statYears": "Years in production",
+    "statEmployers": "Teams & employers",
+    "statProjects": "Projects showcased",
+    "scroll": "Scroll",
+    "careerTitle": "Work history",
+    "careerSubtitle": "From print-production systems in 2011 to Kafka on Kubernetes today. Newest first.",
+    "careerHint": "Bar length = time in role. Select a company for the full story.",
+    "viewExperience": "Full experience",
+    "stackTitle": "Stack I ship with",
+    "stackSubtitle": "Tools from recent production work, grouped by where they sit in the system.",
+    "emailMe": "Email me"
   },
   "about": {
     "title": "About Me",
@@ -62,6 +80,63 @@
     "featured": "Featured",
     "viewSite": "Visit site"
   },
+  "games": {
+    "eyebrow": "Play",
+    "title": "Games",
+    "subtitle": "Three tiny browser games starring Pip, our cheerful little explorer. No sign-up, no downloads, nothing to buy. Just pick one and play.",
+    "metaDescription": "Free in-browser mini games: an endless runner, a memory maze and a shopping-cart dash. No sign-up, no tracking, just fun.",
+    "footnote": "Everything runs in your browser. Your best scores are saved on this device only.",
+    "play": "Play now",
+    "notPlayed": "Not played yet",
+    "yourBest": "Best: {value} {unit}",
+    "backToGames": "Back to all games",
+    "restart": "Restart",
+    "fullscreen": "Fullscreen",
+    "exitFullscreen": "Exit fullscreen",
+    "loading": "Warming up Pip…",
+    "howToPlay": "How to play",
+    "moreGames": "More games",
+    "allGames": "See all games",
+    "localOnly": "Scores are stored in your browser only. Nothing is uploaded.",
+    "newRecord": "New record: {value} {unit}!",
+    "scored": "You scored {value} {unit}",
+    "units": {
+      "crystals": "crystals",
+      "points": "points"
+    },
+    "home": {
+      "eyebrow": "Take a break",
+      "title": "Play with Pip",
+      "subtitle": "Three quick games you can play right here, right now.",
+      "cta": "All games"
+    },
+    "items": {
+      "runner": {
+        "title": "Crystal Run",
+        "tag": "Endless runner",
+        "summary": "Pip races down the trail. Grab crystals, hop over logs and dodge rocks as the track speeds up. How far can you go?",
+        "keys": "Left / Right to change lane, Up or Space to jump, P to pause.",
+        "touch": "Swipe sideways to change lane, tap or swipe up to jump.",
+        "goal": "Collect as many crystals as you can without losing all three lives."
+      },
+      "maze": {
+        "title": "Pip's Memory Maze",
+        "tag": "Memory puzzle",
+        "summary": "A glowing path appears for just a few seconds. Memorize it, then lead Pip through the maze to the trophy.",
+        "keys": "Arrow keys (or WASD) to walk Pip through the maze.",
+        "touch": "Swipe in the direction you want Pip to go.",
+        "goal": "Reach the trophy through 6 levels, collecting gifts and balloons on the way."
+      },
+      "cart": {
+        "title": "Pip's Market Dash",
+        "tag": "Arcade shopping",
+        "summary": "Drive Pip's cart through a glowing supermarket. Find the products on your list, dodge the grey look-alikes and roll out of the exit.",
+        "keys": "Arrow keys (or WASD) to steer the cart.",
+        "touch": "Swipe to steer the cart.",
+        "goal": "Fill your basket before your credit runs out. Grab coins and avoid runaway carts."
+      }
+    }
+  },
   "contact": {
     "title": "Get In Touch",
     "subtitle": "Open to discussing senior full-stack, platform, and reliability-focused roles",
@@ -80,17 +155,24 @@
       "other": "Other"
     },
     "message": "Message",
-    "send": "Open email client",
+    "send": "Send message",
     "required": "*",
-    "thankYou": "Ready to send",
-    "thankYouSubtitle": "Your email client should open with this message. If it doesn't, write to {email} directly.",
-    "sendAnother": "Compose another",
+    "thankYou": "Message sent",
+    "thankYouSubtitle": "Thanks for reaching out. I'll reply to {email} as soon as I can.",
+    "sendAnother": "Send another message",
     "nameRequired": "Name is required",
     "emailRequired": "Email is required",
     "emailInvalid": "Please enter a valid email address",
     "subjectRequired": "Subject is required",
     "messageRequired": "Message is required",
-    "messageMinLength": "Message must be at least 10 characters"
+    "messageMinLength": "Message must be at least 10 characters",
+    "sending": "Sending…",
+    "messageTooLong": "Message is too long",
+    "rateLimited": "You have sent a few messages already. Please try again a little later.",
+    "serverError": "Something went wrong while sending. Please try again, or email me directly.",
+    "bookTitle": "Prefer a call?",
+    "bookText": "Pick a time that suits you and we'll meet on Google Meet.",
+    "bookCta": "Book a call"
   },
   "resume": {
     "title": "Resume",
@@ -129,8 +211,14 @@
       "Incident Response"
     ],
     "languages": [
-      { "name": "English", "proficiency": "Professional Working Proficiency" },
-      { "name": "Persian", "proficiency": "Native" }
+      {
+        "name": "English",
+        "proficiency": "Professional Working Proficiency"
+      },
+      {
+        "name": "Persian",
+        "proficiency": "Native"
+      }
     ],
     "experience": {
       "netbina": {
@@ -145,7 +233,10 @@
           "Built a Go reverse proxy for Google Gemini that fronts every AI call: shared-token authentication, sticky API-key rotation on HTTP 429, and IP/domain allowlists, deployed with Docker Compose behind Traefik.",
           "Built the operator-facing health and superadmin surfaces in React so ingest gaps and content-kind problems are visible before a customer reports them.",
           "Led the response to a priority-1 outage where self-hosted Git returned 404 on every route after a host Docker upgrade broke the reverse-proxy provider: restored routing with a file-based configuration, brought CI runners back online, and wrote the incident report.",
-          "Automated SeePlayShow delivery with GitHub Actions: Django releases to AWS Elastic Beanstalk and Node WebSocket releases to EC2 over rsync and PM2 behind a shared load balancer."
+          "Automated SeePlayShow delivery with GitHub Actions: Django releases to AWS Elastic Beanstalk and Node WebSocket releases to EC2 over rsync and PM2 behind a shared load balancer.",
+          "Built campaign products on a Laravel API gateway with queued jobs, OTP registration, referrals and vouchers: the Taline anniversary game (static site plus a Node API that validates scores on the server), the Tag game, and a Persil referee portal, plus the MIWAZI companion web game on Next.js and React 19 and a Digikala product tracker in React and Hono.",
+          "Built the operations layer behind those campaigns: a React and Vite control panel with staff roles, per-campaign player, SMS and GA4 analytics reports with Shamsi dates, and Excel exports queued onto Redis workers so reports of about 60,000 rows finish without blocking the browser, served by a Laravel gateway on Docker Swarm behind Traefik with Reverb WebSockets.",
+          "Shipped SeePlayShow releases 2.1.18 through 2.1.27: live and staged apply mode, a fix for the TouchDesigner client sticking on Registering, invisible reCAPTCHA and double-submit guards on the website forms, feedback forms that file Jira issues through its REST API, and Telegram alerts for new inquiries."
         ]
       },
       "faradars": {
@@ -154,10 +245,11 @@
         "period": "2024 – 2026",
         "location": "Remote",
         "description": [
-          "Shipped the FaraDars learning app through release 2.1.20 on React Native 0.86 and React 19 with TypeScript: course discovery and search, video lessons, downloads and progress tracking.",
+          "Shipped the FaraDars learning app through version 2.2.20 on React Native 0.86 and React 19 with TypeScript: course discovery and search, video lessons, downloads and progress tracking.",
           "Worked against a shared design system delivered as a versioned private npm package, keeping every screen on one component, theming and typography contract.",
           "Built the offline and caching layer with SWR and MMKV so catalogue data and lesson progress survive dropped connections, backgrounding and app restarts.",
           "Integrated video playback with progress analytics, in-app purchases, push messaging and Google Sign-In, and tuned list virtualisation for long study sessions.",
+          "Built the first-run onboarding flow and animated splash screen, and handled store-specific behaviour for the Cafebazaar and Myket builds.",
           "Delivered urgent fixes without waiting for store review using CodePush over-the-air updates, with Sentry for crash and regression monitoring."
         ]
       },
@@ -181,7 +273,7 @@
         "description": [
           "Build and maintain the CIP / UniVoIP telecom operator portal, now at release v5.53: React with Material UI and MUI X Premium data grids, Keycloak single sign-on, embedded Cube.js and Superset analytics, live updates over STOMP, and Sentry release tracking.",
           "Deliver the subscription side of the same platform as event-driven Kafka workflows: phone-number provisioning and porting, Microsoft Teams onboarding, billing reconciliation and fax services.",
-          "Delivered a portfolio of Next.js and React products: sinansoft.com, the SJI catalogue and admin console, LoanThem loan-management PWA, Centralive admin, and AIOP site and admin on Next.js with Tailwind CSS 4, Material UI and React Query.",
+          "Delivered a portfolio of Next.js and React products: sinansoft.com (animated service pages, client case studies and an interactive quiz), Risebridge Partners, the SJI catalogue and admin console, LoanThem loan-management PWA, Centralive admin, and AIOP site and admin on Next.js with Tailwind CSS 4, Material UI and React Query.",
           "Built Know Yourself as a Django backend with a React Native client, owning both sides of the API contract."
         ]
       },
@@ -220,9 +312,31 @@
       },
       "faradars": {
         "name": "FaraDars",
-        "description": "React Native learning app (release 2.1.20): catalogue, video lessons, offline progress, IAP and OTA updates.",
+        "description": "React Native learning app (version 2.2.20): catalogue, video lessons, offline progress, IAP and OTA updates.",
         "company": "FaraDars",
         "period": "2024 – 2026"
+      },
+      "applytracker": {
+        "name": "ApplyTracker",
+        "description": "Multi-tenant job-application product I built and run: FastAPI and Celery workers driving Playwright, a Next.js 16 user panel, a React Super Admin console, and Docker Swarm delivery behind Traefik.",
+        "period": "2026"
+      },
+      "herdi": {
+        "name": "Herdi",
+        "description": "Multi-tenant herd management: Django REST and WebSockets, a React company PWA, a Next.js catalog and a platform admin.",
+        "period": "2026"
+      },
+      "campaigns": {
+        "name": "Brand campaigns",
+        "description": "Netbina campaign work on one Laravel gateway and a React control panel: Taline anniversary game, Tag game, Persil referee portal, MIWAZI companion game with diamond-group reporting, and a Digikala product tracker, plus earlier Pril, Dustin and Fanta sites.",
+        "company": "Netbina",
+        "period": "2026"
+      },
+      "risebridge": {
+        "name": "Risebridge Partners",
+        "description": "Next.js 16 marketing site for a multifamily real-estate firm.",
+        "company": "SinanSoft",
+        "period": "2026"
       },
       "cip-univoip": {
         "name": "CIP / UniVoIP",
@@ -253,5 +367,92 @@
         "description": "React Native client on Google Cloud services."
       }
     }
+  },
+  "booking": {
+    "metaTitle": "Book a call",
+    "eyebrow": "Schedule",
+    "title": "Book a call",
+    "subtitle": "Pick a time that works for you. You'll get a calendar invite with a Google Meet link.",
+    "host": "Bassir Pechaz",
+    "minutes": "{n} min",
+    "videoCall": "Google Meet video call",
+    "duration": "Duration",
+    "timezone": "Your timezone",
+    "selectDate": "Select a date",
+    "selectTime": "Select a time",
+    "pickDayHint": "Choose a day to see the available times.",
+    "noTimesDay": "No times left on this day.",
+    "noTimesMonth": "No availability this month. Try the next one.",
+    "loading": "Loading availability…",
+    "loadError": "Couldn't load availability. Please retry.",
+    "retry": "Retry",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "today": "Today",
+    "details": "Your details",
+    "name": "Name",
+    "email": "Email",
+    "topic": "What would you like to talk about?",
+    "topicPlaceholder": "A role, a project, a technical problem…",
+    "notes": "Anything else I should know?",
+    "notesPlaceholder": "Links, context, questions (optional)",
+    "optional": "optional",
+    "required": "*",
+    "confirm": "Confirm booking",
+    "confirming": "Booking…",
+    "back": "Back",
+    "change": "Change",
+    "nameRequired": "Name is required",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Please enter a valid email address",
+    "confirmedTitle": "You're booked",
+    "confirmedText": "A calendar invitation with the Google Meet link is on its way to {email}.",
+    "confirmedNoLink": "I'll send the video link to {email} before the call.",
+    "pendingTitle": "Request received",
+    "pendingText": "I'll review it and email {email} with a confirmation and the Google Meet link.",
+    "when": "When",
+    "meetLink": "Google Meet link",
+    "joinMeet": "Open Google Meet",
+    "addToCalendar": "Add to Google Calendar",
+    "manage": "Need to change plans? Manage or cancel this booking",
+    "bookAnother": "Book another time",
+    "pausedTitle": "Bookings are paused",
+    "pausedText": "Scheduling isn't available right now. Please send me a message instead.",
+    "sendMessage": "Send a message",
+    "noHoursTitle": "No times are open yet",
+    "noHoursText": "Availability hasn't been published. Please send me a message and we'll find a time.",
+    "errors": {
+      "slot_unavailable": "That time was just taken. Please choose another one.",
+      "rate_limited": "Too many attempts. Please wait a little and try again.",
+      "too_many_bookings": "You already have upcoming bookings. Please cancel one before booking another.",
+      "booking_disabled": "Bookings are currently paused.",
+      "invalid": "Please check your details and try again.",
+      "server_error": "Something went wrong. Please try again."
+    },
+    "manageTitle": "Your booking",
+    "manageNotFoundTitle": "Booking not found",
+    "manageNotFoundText": "This link is invalid or the booking no longer exists.",
+    "status": {
+      "pending": "Awaiting confirmation",
+      "confirmed": "Confirmed",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "no_show": "Missed"
+    },
+    "cancelBooking": "Cancel this booking",
+    "cancelReason": "Reason (optional)",
+    "cancelReasonPlaceholder": "Let me know why, if you like",
+    "cancelConfirm": "Yes, cancel booking",
+    "keepBooking": "Keep it",
+    "cancelledNotice": "This booking was cancelled.",
+    "cancelledDone": "Your booking has been cancelled. The calendar event was removed.",
+    "pastNotice": "This meeting has already taken place.",
+    "cancelErrors": {
+      "not_cancellable": "This booking can no longer be cancelled.",
+      "rate_limited": "Too many attempts. Please try again later.",
+      "not_found": "Booking not found.",
+      "server_error": "Something went wrong. Please try again."
+    },
+    "bookNew": "Book a new time"
   }
 }
